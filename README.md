@@ -18,13 +18,20 @@ on a map.
 > **Note:** All screenshots in this guide show fictional demo data. The repeaters, their names,
 > IDs, positions and traffic figures are made up and do not belong to any real MeshCore network.
 
+### Testimonials
+
+![Testimonials_02](images/Testimonials_02.jpg) ![Testimonials_01](images/Testimonials_01.jpg)
+
 ## Contents
 
 - [MeshCore Repeater Packet Analyzer – User Guide](#meshcore-repeater-packet-analyzer--user-guide)
+      - [Testimonials](#testimonials)
   - [Contents](#contents)
   - [1. Getting started](#1-getting-started)
     - [Requirements](#requirements)
     - [Installation](#installation)
+    - [Update and uninstall](#update-and-uninstall)
+    - [Linux hints](#linux-hints)
     - [Starting the application](#starting-the-application)
     - [Connecting to the companion](#connecting-to-the-companion)
   - [2. The main window](#2-the-main-window)
@@ -37,16 +44,18 @@ on a map.
   - [7. Settings](#7-settings)
   - [8. What the analyzer transmits](#8-what-the-analyzer-transmits)
   - [9. Stored data and reset](#9-stored-data-and-reset)
-  - [10. Troubleshooting](#10-troubleshooting)
-  - [11. License](#11-license)
-  - [12. No warranty](#12-no-warranty)
-  - [13. AI disclosure](#13-ai-disclosure)
+  - [10. Linux hints](#10-linux-hints)
+  - [11. Troubleshooting](#11-troubleshooting)
+  - [12. License](#12-license)
+  - [13. No warranty](#13-no-warranty)
+  - [14. AI disclosure](#14-ai-disclosure)
 
 ## 1. Getting started
 
 ### Requirements
 
-- Windows 10 or 11.
+- Windows 10 or 11 (64-bit), or a desktop Linux (x86-64, for example Ubuntu or Fedora with GNOME or
+  KDE). macOS is not supported.
 - A MeshCore companion radio, connected by **USB** or with **Bluetooth LE** firmware (the PC then
   needs a Bluetooth LE adapter).
 - Internet access only for the map background and for updating the community catalogs; everything
@@ -55,39 +64,51 @@ on a map.
 ### Installation
 
 1. Open the **Releases** page of this GitHub repository (link "Releases" on the right-hand side of
-   the repository page) and download the ZIP file of the newest release.
-2. Unpack the ZIP file into a folder of your choice, for example `C:\Tools`; this creates the
+   the repository page) and download the file of the newest release for your system:
+   `MeshCoreAnalyzer-<version>-windows-x64.zip` (Windows) or
+   `MeshCoreAnalyzer-<version>-linux-x64.tar.gz` (Linux).
+2. Unpack it into a folder of your choice. On Windows, for example `C:\Tools`; this creates the
    program folder `C:\Tools\MeshCoreAnalyzer`. A folder below your user profile works without
-   administrator rights.
+   administrator rights. On Linux: `tar -xzf MeshCoreAnalyzer-<version>-linux-x64.tar.gz`.
 
 Nothing else needs to be installed: the folder contains the program and its own Java runtime.
+
+### Update and uninstall
 
 - **Update:** delete the old program folder and unpack the newer release (or unpack it into a new
   folder). Your data and settings are kept, because they are stored separately (see
   [Stored data and reset](#9-stored-data-and-reset)).
-- **Uninstall:** delete the program folder. To remove your data as well, delete
-  `%APPDATA%\MeshCoreAnalyzer\`.
+- **Uninstall:** delete the program folder. To remove your data as well, delete the data folder
+  (Windows: `%APPDATA%\MeshCoreAnalyzer\`, Linux: `~/.local/share/meshcore-analyzer/`).
+
+### Linux hints
+
+On Linux you may need a few one-time setup steps (serial port permission, Bluetooth service, fonts).
+See [Linux hints](#10-linux-hints) below.
 
 ### Starting the application
 
-Start `MeshCoreAnalyzer.exe` in the unpacked folder. The program is not code-signed, so Windows
-SmartScreen may warn on the first start ("More info" → "Run anyway").
+Windows: start `MeshCoreAnalyzer.exe` in the unpacked folder. The program is not code-signed, so
+Windows SmartScreen may warn on the first start ("More info" → "Run anyway"). Linux: start
+`bin/MeshCoreAnalyzer` in the unpacked folder.
 
 ### Connecting to the companion
 
 At every start the dialog **Connect to companion** asks how to reach the radio. Your last choice is
 preselected; nothing connects until you click **Connect**.
 
-- **USB:** choose the serial port. Click **Refresh** if you plugged in the radio after opening the
-  dialog.
+- **USB:** choose the serial port (for example `COM5` on Windows or `ttyACM0` on Linux). Click
+  **Refresh** if you plugged in the radio after opening the dialog. On Linux a message "No
+  permission for /dev/..." means your user must join the `dialout` group (then log out and in).
 - **Bluetooth:** the analyzer searches 5 seconds for MeshCore radios (**Scan again** repeats the
   search) and shows name, address, signal and whether the radio is already paired.
 
-**First Bluetooth connection:** Windows has to pair with the radio once. The pairing assistant opens
-the Windows Bluetooth settings (**Open Bluetooth settings**); choose *Add device → Bluetooth*, select
-the radio and enter the PIN shown on its display (or `123456` for radios without a display). Then
-click **Retry**. Windows remembers the pairing; later connections need no PIN. The analyzer never
-sees or stores the PIN.
+**First Bluetooth connection:** your computer has to pair with the radio once. The pairing
+assistant opens the system's Bluetooth settings (**Open Bluetooth settings**); on Windows choose
+*Add device → Bluetooth*. Select the radio and enter the PIN shown on its display (or `123456` for
+radios without a display). Then click **Retry**. If no settings tool can be opened (some Linux
+desktops), the assistant explains how to pair with `bluetoothctl`. The pairing is remembered; later
+connections need no PIN. The analyzer never sees or stores the PIN.
 
 If the connection is lost, the analyzer reconnects to the same radio by itself.
 
@@ -283,7 +304,9 @@ community catalogs. **Lookup node in EU Meshcore Analyzer** opens a web page onl
 
 ## 9. Stored data and reset
 
-All data is kept in `%APPDATA%\MeshCoreAnalyzer\`: captured packets (without message contents), the
+All data is kept in the data folder (Windows: `%APPDATA%\MeshCoreAnalyzer\`, Linux:
+`~/.local/share/meshcore-analyzer/`; data of earlier Linux versions in `~/.meshcore-analyzer` is
+moved there automatically once): captured packets (without message contents), the
 known repeaters, the last known repeater positions (`positions.bin`), your settings, downloaded
 catalogs and cached map tiles. Statistics are rebuilt from the stored packets at every start, so they
 survive restarts.
@@ -292,19 +315,49 @@ survive restarts.
 positions and settings are kept. Tick *Also reset repeater data* to also forget learned regions,
 distances, names and the remembered positions (including a remembered companion position).
 
-## 10. Troubleshooting
+## 10. Linux hints
+
+- **USB:** your user must be a member of the `dialout` group (`uucp` on Arch):
+  `sudo usermod -aG dialout $USER`, then log out and in.
+- **Bluetooth:** the `bluetooth` service must run (`systemctl status bluetooth`) and an adapter must
+  be present and switched on; otherwise Bluetooth is shown as unavailable and USB keeps working.
+- **Unstable Bluetooth:** many distributions power-manage Bluetooth adapters aggressively (USB
+  autosuspend, adapter power saving), which can cause dropped connections, failed scans or a radio
+  that is not found. If Bluetooth is unstable, disable the power saving for the adapter (for
+  example USB autosuspend via the kernel parameter `usbcore.autosuspend=-1` or a TLP/udev rule, and
+  `btusb` option `enable_autosuspend=0`) and restart the `bluetooth` service. For more info see [Aggressive power saving for Bluetooth adapters on Linux](https://search.brave.com/search?q=what+do+we+do+on+linux+to+stop+aggressive+powersaving+for+bluetooth+adapters).
+- **Other Bluetooth apps (Meshy):** a radio accepts only one Bluetooth connection. If the Meshy app
+  is running, even in the background (setting *Run in Background*), the connection dialog shows a
+  warning under Bluetooth; disconnect the radio in Meshy or quit Meshy completely first.
+- **Emoji in names:** install the monochrome Symbola font (colour emoji fonts are not drawn):
+  `sudo apt install fonts-symbola` (Ubuntu) or `sudo dnf install gdouros-symbola-fonts` (Fedora).
+- **`/tmp` mounted `noexec`:** if the program cannot unpack its native libraries, start it with
+  another temp folder, for example `JAVA_TOOL_OPTIONS=-Djava.io.tmpdir=$HOME/.cache/meshcore-tmp`
+  (create the folder first).
+- Without `xdg-open` (no default browser) links are shown in a dialog with a **Copy** button.
+
+Most modern distributions already include the following system packages; install them only if the
+program window does not open or Bluetooth is missing (Ubuntu / Fedora names):
+
+| Purpose | Ubuntu | Fedora |
+|---------|--------|--------|
+| Program window (GTK 3, input, audio, OpenGL) | `libgtk-3-0 libxtst6 libasound2t64 libgl1-mesa-dri` | `gtk3 libXtst alsa-lib mesa-dri-drivers` |
+| Bluetooth (BlueZ) | `bluez libdbus-1-3` | `bluez dbus-libs` |
+| Emoji in radio and repeater names | `fonts-symbola` | `gdouros-symbola-fonts` |
+
+## 11. Troubleshooting
 
 | Problem | What to do |
 |---------|------------|
 | No serial port in the list | Plug in the radio, then click **Refresh**. |
-| Bluetooth radio not found | Make sure the radio has Bluetooth firmware and is not connected to a phone; click **Scan again**. |
+| Bluetooth radio not found | Make sure the radio has Bluetooth firmware and is not connected to a phone or another computer (a connected radio is not found); click **Scan again**. |
 | Status says "Pairing needed" | Click it and follow the [pairing steps](#connecting-to-the-companion). |
 | Overview stays empty | Wait for traffic; check "Show repeaters up to (hops)" in the settings. |
 | A repeater shows only its ID | Its name appears once the companion knows it as a contact or one of its adverts is received. |
 | Map background is grey | No internet connection; repeaters and routes still work. |
 | Few or no routes on the map | Tick **Include ambiguous routes**, or zoom out so both repeaters are visible. |
 
-## 11. License
+## 12. License
 
 The MeshCore Repeater Packet Analyzer may be used **for private, non-commercial purposes only**.
 
@@ -312,14 +365,14 @@ The reason is the Bluetooth support: it relies on the SimpleBLE library (SimpleJ
 licensed under the Business Source License 1.1 (BUSL-1.1) and allows non-commercial use only. Any
 commercial use requires a commercial SimpleBLE license.
 
-The licenses of all included third-party components are in the `legal` folder of the distribution;
+The licenses of all included third-party components are in the `legal` folder of the distribution (`lib/legal` on Linux);
 `legal\THIRD-PARTY-NOTICES.txt` gives an overview. Map data © OpenStreetMap contributors.
 
-## 12. No warranty
+## 13. No warranty
 
 This project is provided **as is**, without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and non-infringement.  The authors and copyright holders are not liable for any claim, damages, or other liability arising from or in connection with the software or its use. You use it at your own risk.   
 
-## 13. AI disclosure
+## 14. AI disclosure
 
 This application and its documentation were developed with the help of AI coding assistants. The
 author defined the requirements, made the design decisions, and reviewed and tested the results,

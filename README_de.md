@@ -23,13 +23,20 @@ diesem Handbuch im englischen Original.
 > ihre Namen, IDs, Positionen und Verkehrszahlen sind frei erfunden und gehören zu keinem realen
 > MeshCore-Netz.
 
+### Nutzerstimmen
+
+![Testimonials_02](images/Testimonials_02.jpg) ![Testimonials_01](images/Testimonials_01.jpg)
+
 ## Inhalt
 
 - [MeshCore Repeater Packet Analyzer – Benutzerhandbuch](#meshcore-repeater-packet-analyzer--benutzerhandbuch)
+    - [Nutzerstimmen](#nutzerstimmen)
   - [Inhalt](#inhalt)
   - [1. Erste Schritte](#1-erste-schritte)
     - [Voraussetzungen](#voraussetzungen)
     - [Installation](#installation)
+    - [Aktualisieren und deinstallieren](#aktualisieren-und-deinstallieren)
+    - [Linux-Hinweise](#linux-hinweise)
     - [Programm starten](#programm-starten)
     - [Mit dem Companion verbinden](#mit-dem-companion-verbinden)
   - [2. Das Hauptfenster](#2-das-hauptfenster)
@@ -42,16 +49,18 @@ diesem Handbuch im englischen Original.
   - [7. Einstellungen](#7-einstellungen)
   - [8. Was der Analyzer sendet](#8-was-der-analyzer-sendet)
   - [9. Gespeicherte Daten und Zurücksetzen](#9-gespeicherte-daten-und-zurücksetzen)
-  - [10. Fehlerbehebung](#10-fehlerbehebung)
-  - [11. Lizenz](#11-lizenz)
-  - [12. Keine Gewährleistung](#12-keine-gewährleistung)
-  - [13. Hinweis zum KI-Einsatz](#13-hinweis-zum-ki-einsatz)
+  - [10. Linux-Hinweise](#10-linux-hinweise)
+  - [11. Fehlerbehebung](#11-fehlerbehebung)
+  - [12. Lizenz](#12-lizenz)
+  - [13. Keine Gewährleistung](#13-keine-gewährleistung)
+  - [14. Hinweis zum KI-Einsatz](#14-hinweis-zum-ki-einsatz)
 
 ## 1. Erste Schritte
 
 ### Voraussetzungen
 
-- Windows 10 oder 11.
+- Windows 10 oder 11 (64 Bit) oder ein Linux-Desktop (x86-64, zum Beispiel Ubuntu oder Fedora mit
+  GNOME oder KDE). macOS wird nicht unterstützt.
 - Ein MeshCore-Companion-Funkgerät, angeschlossen per **USB** oder mit **Bluetooth-LE**-Firmware
   (der PC braucht dann einen Bluetooth-LE-Adapter).
 - Internet nur für den Kartenhintergrund und zum Aktualisieren der Community-Kataloge; alles andere
@@ -60,42 +69,57 @@ diesem Handbuch im englischen Original.
 ### Installation
 
 1. Öffnen Sie die Seite **Releases** dieses GitHub-Repositorys (Link „Releases“ rechts auf der
-   Repository-Seite) und laden Sie die ZIP-Datei des neuesten Releases herunter.
-2. Entpacken Sie die ZIP-Datei in einen Ordner Ihrer Wahl, zum Beispiel `C:\Tools`; dabei entsteht
-   der Programmordner `C:\Tools\MeshCoreAnalyzer`. Ein Ordner unterhalb Ihres Benutzerprofils
-   funktioniert ohne Administratorrechte.
+   Repository-Seite) und laden Sie die Datei des neuesten Releases für Ihr System herunter:
+   `MeshCoreAnalyzer-<Version>-windows-x64.zip` (Windows) oder
+   `MeshCoreAnalyzer-<Version>-linux-x64.tar.gz` (Linux).
+2. Entpacken Sie sie in einen Ordner Ihrer Wahl. Unter Windows zum Beispiel `C:\Tools`; dabei
+   entsteht der Programmordner `C:\Tools\MeshCoreAnalyzer`. Ein Ordner unterhalb Ihres
+   Benutzerprofils funktioniert ohne Administratorrechte. Unter Linux:
+   `tar -xzf MeshCoreAnalyzer-<Version>-linux-x64.tar.gz`.
 
 Weiteres muss nicht installiert werden: Der Ordner enthält das Programm und eine eigene
 Java-Laufzeitumgebung.
+
+### Aktualisieren und deinstallieren
 
 - **Aktualisieren:** Löschen Sie den alten Programmordner und entpacken Sie das neuere Release (oder
   entpacken Sie es in einen neuen Ordner). Ihre Daten und Einstellungen bleiben erhalten, da sie
   getrennt gespeichert werden (siehe
   [Gespeicherte Daten und Zurücksetzen](#9-gespeicherte-daten-und-zurücksetzen)).
 - **Deinstallieren:** Löschen Sie den Programmordner. Um auch Ihre Daten zu entfernen, löschen Sie
-  zusätzlich `%APPDATA%\MeshCoreAnalyzer\`.
+  zusätzlich den Datenordner (Windows: `%APPDATA%\MeshCoreAnalyzer\`, Linux:
+  `~/.local/share/meshcore-analyzer/`).
+
+### Linux-Hinweise
+
+Unter Linux sind eventuell einige einmalige Einrichtungsschritte nötig (Berechtigung für die serielle
+Schnittstelle, Bluetooth-Dienst, Schriften). Siehe [Linux-Hinweise](#10-linux-hinweise) weiter unten.
 
 ### Programm starten
 
-Starten Sie `MeshCoreAnalyzer.exe` im entpackten Ordner. Das Programm ist nicht signiert; Windows
-SmartScreen kann deshalb beim ersten Start warnen („Weitere Informationen“ → „Trotzdem ausführen“).
+Windows: Starten Sie `MeshCoreAnalyzer.exe` im entpackten Ordner. Das Programm ist nicht signiert;
+Windows SmartScreen kann deshalb beim ersten Start warnen („Weitere Informationen“ → „Trotzdem
+ausführen“). Linux: Starten Sie `bin/MeshCoreAnalyzer` im entpackten Ordner.
 
 ### Mit dem Companion verbinden
 
 Bei jedem Start fragt der Dialog **Connect to companion**, wie das Funkgerät erreicht wird. Ihre
 letzte Wahl ist vorausgewählt; verbunden wird erst, wenn Sie auf **Connect** klicken.
 
-- **USB:** Wählen Sie die serielle Schnittstelle. Klicken Sie auf **Refresh**, wenn Sie das Gerät
-  erst nach dem Öffnen des Dialogs angeschlossen haben.
+- **USB:** Wählen Sie die serielle Schnittstelle (zum Beispiel `COM5` unter Windows oder `ttyACM0`
+  unter Linux). Klicken Sie auf **Refresh**, wenn Sie das Gerät erst nach dem Öffnen des Dialogs
+  angeschlossen haben. Meldet Linux „No permission for /dev/...“, muss Ihr Benutzer der Gruppe
+  `dialout` angehören (danach ab- und wieder anmelden).
 - **Bluetooth:** Der Analyzer sucht 5 Sekunden lang nach MeshCore-Geräten (**Scan again** wiederholt
   die Suche) und zeigt Name, Adresse, Signal und ob das Gerät bereits gekoppelt ist.
 
-**Erste Bluetooth-Verbindung:** Windows muss einmalig mit dem Gerät gekoppelt werden. Der
-Kopplungsassistent öffnet die Windows-Bluetooth-Einstellungen (**Open Bluetooth settings**). Wählen
-Sie dort *Gerät hinzufügen → Bluetooth*, dann das Funkgerät, und geben Sie die PIN ein, die auf
-seinem Display steht (oder `123456` bei Geräten ohne Display). Klicken Sie danach auf **Retry**.
-Windows merkt sich die Kopplung; spätere Verbindungen brauchen keine PIN. Der Analyzer sieht und
-speichert die PIN nie.
+**Erste Bluetooth-Verbindung:** Ihr Computer muss einmalig mit dem Gerät gekoppelt werden. Der
+Kopplungsassistent öffnet die Bluetooth-Einstellungen des Systems (**Open Bluetooth settings**);
+unter Windows wählen Sie dort *Gerät hinzufügen → Bluetooth*. Wählen Sie das Funkgerät und geben
+Sie die PIN ein, die auf seinem Display steht (oder `123456` bei Geräten ohne Display). Klicken Sie
+danach auf **Retry**. Lässt sich kein Einstellungsprogramm öffnen (manche Linux-Desktops), erklärt
+der Assistent die Kopplung mit `bluetoothctl`. Die Kopplung bleibt erhalten; spätere Verbindungen
+brauchen keine PIN. Der Analyzer sieht und speichert die PIN nie.
 
 Bricht die Verbindung ab, verbindet sich der Analyzer selbstständig wieder mit demselben Gerät.
 
@@ -305,7 +329,9 @@ Webseite nur, wenn Sie darauf klicken.
 
 ## 9. Gespeicherte Daten und Zurücksetzen
 
-Alle Daten liegen in `%APPDATA%\MeshCoreAnalyzer\`: empfangene Pakete (ohne Nachrichteninhalte), die
+Alle Daten liegen im Datenordner (Windows: `%APPDATA%\MeshCoreAnalyzer\`, Linux:
+`~/.local/share/meshcore-analyzer/`; Daten früherer Linux-Versionen aus `~/.meshcore-analyzer`
+werden einmalig automatisch dorthin verschoben): empfangene Pakete (ohne Nachrichteninhalte), die
 bekannten Repeater, die zuletzt bekannten Repeater-Positionen (`positions.bin`), Ihre Einstellungen,
 heruntergeladene Kataloge und zwischengespeicherte Kartenkacheln. Die Statistiken werden bei jedem
 Start aus den gespeicherten Paketen neu aufgebaut und bleiben so über Neustarts erhalten.
@@ -315,19 +341,54 @@ Positionen und Einstellungen bleiben erhalten. Mit dem Häkchen *Also reset repe
 zusätzlich gelernte Regionen, Entfernungen, Namen und die gemerkten Positionen (auch die des
 Companions) vergessen.
 
-## 10. Fehlerbehebung
+## 10. Linux-Hinweise
+
+- **USB:** Ihr Benutzer muss der Gruppe `dialout` angehören (`uucp` unter Arch):
+  `sudo usermod -aG dialout $USER`, danach ab- und wieder anmelden.
+- **Bluetooth:** Der Dienst `bluetooth` muss laufen (`systemctl status bluetooth`), und ein Adapter
+  muss vorhanden und eingeschaltet sein; sonst wird Bluetooth als nicht verfügbar angezeigt, und USB
+  funktioniert weiter.
+- **Instabiles Bluetooth:** Viele Distributionen schalten Bluetooth-Adapter aggressiv in den
+  Energiesparmodus (USB-Autosuspend, Adapter-Energiesparen); das kann zu Verbindungsabbrüchen,
+  fehlgeschlagenen Suchläufen oder einem nicht gefundenen Gerät führen. Ist Bluetooth instabil,
+  schalten Sie das Energiesparen für den Adapter ab (zum Beispiel USB-Autosuspend über den
+  Kernel-Parameter `usbcore.autosuspend=-1` oder eine TLP-/udev-Regel sowie die `btusb`-Option
+  `enable_autosuspend=0`) und starten Sie den Dienst `bluetooth` neu. Mehr Infos unter [Aggressive power saving for Bluetooth adapters on Linux](https://search.brave.com/search?q=what+do+we+do+on+linux+to+stop+aggressive+powersaving+for+bluetooth+adapters).
+- **Andere Bluetooth-Apps (Meshy):** Ein Funkgerät nimmt nur eine Bluetooth-Verbindung an. Läuft die
+  App Meshy, auch im Hintergrund (Einstellung *Run in Background*), zeigt der Verbindungsdialog bei
+  Bluetooth eine Warnung; trennen Sie das Funkgerät in Meshy oder beenden Sie Meshy vollständig.
+- **Emoji in Namen:** Installieren Sie die einfarbige Schrift Symbola (Farb-Emoji-Schriften werden
+  nicht gezeichnet): `sudo apt install fonts-symbola` (Ubuntu) oder
+  `sudo dnf install gdouros-symbola-fonts` (Fedora).
+- **`/tmp` mit `noexec` eingehängt:** Kann das Programm seine nativen Bibliotheken nicht entpacken,
+  starten Sie es mit einem anderen Temp-Ordner, zum Beispiel
+  `JAVA_TOOL_OPTIONS=-Djava.io.tmpdir=$HOME/.cache/meshcore-tmp` (Ordner vorher anlegen).
+- Ohne `xdg-open` (kein Standardbrowser) werden Links in einem Dialog mit der Schaltfläche **Copy**
+  angezeigt.
+
+Die meisten modernen Distributionen bringen die folgenden Systempakete bereits mit; installieren Sie
+sie nur, wenn sich das Programmfenster nicht öffnet oder Bluetooth fehlt (Namen für Ubuntu /
+Fedora):
+
+| Zweck | Ubuntu | Fedora |
+|-------|--------|--------|
+| Programmfenster (GTK 3, Eingabe, Audio, OpenGL) | `libgtk-3-0 libxtst6 libasound2t64 libgl1-mesa-dri` | `gtk3 libXtst alsa-lib mesa-dri-drivers` |
+| Bluetooth (BlueZ) | `bluez libdbus-1-3` | `bluez dbus-libs` |
+| Emoji in Namen von Funkgeräten und Repeatern | `fonts-symbola` | `gdouros-symbola-fonts` |
+
+## 11. Fehlerbehebung
 
 | Problem | Lösung |
 |---------|--------|
 | Keine serielle Schnittstelle in der Liste | Gerät anschließen, dann **Refresh** klicken. |
-| Bluetooth-Gerät wird nicht gefunden | Prüfen, ob das Gerät Bluetooth-Firmware hat und nicht mit einem Telefon verbunden ist; **Scan again** klicken. |
+| Bluetooth-Gerät wird nicht gefunden | Prüfen, ob das Gerät Bluetooth-Firmware hat und nicht mit einem Telefon oder anderen Rechner verbunden ist (ein verbundenes Gerät wird nicht gefunden); **Scan again** klicken. |
 | Status zeigt „Pairing needed“ | Darauf klicken und die [Kopplungsschritte](#mit-dem-companion-verbinden) ausführen. |
 | Übersicht bleibt leer | Auf Verkehr warten; „Show repeaters up to (hops)“ in den Einstellungen prüfen. |
 | Ein Repeater zeigt nur seine ID | Der Name erscheint, sobald der Companion ihn als Kontakt kennt oder eines seiner Adverts empfangen wird. |
 | Kartenhintergrund ist grau | Keine Internetverbindung; Repeater und Routen funktionieren trotzdem. |
 | Wenige oder keine Routen auf der Karte | **Include ambiguous routes** anhaken oder herauszoomen, damit beide Repeater sichtbar sind. |
 
-## 11. Lizenz
+## 12. Lizenz
 
 Der MeshCore Repeater Packet Analyzer darf **ausschließlich für private, nicht-kommerzielle Zwecke**
 verwendet werden.
@@ -337,14 +398,14 @@ Grund dafür ist die Bluetooth-Unterstützung: Sie beruht auf der Bibliothek Sim
 nicht-kommerzielle Nutzung erlaubt. Jede kommerzielle Nutzung erfordert eine kommerzielle
 SimpleBLE-Lizenz.
 
-Die Lizenzen aller enthaltenen Fremdkomponenten liegen im Ordner `legal` der Distribution;
+Die Lizenzen aller enthaltenen Fremdkomponenten liegen im Ordner `legal` der Distribution (unter Linux `lib/legal`);
 `legal\THIRD-PARTY-NOTICES.txt` gibt einen Überblick. Kartendaten © OpenStreetMap-Mitwirkende.
 
-## 12. Keine Gewährleistung
+## 13. Keine Gewährleistung
 
 Dieses Projekt wird **ohne jegliche Gewährleistung** bereitgestellt, sei es ausdrücklich oder stillschweigend, einschließlich, aber nicht beschränkt auf die Gewährleistung der Handelsüblichkeit, der Eignung für einen bestimmten Zweck und der Nichtverletzung von Rechten Dritter. Die Autoren und Inhaber des Urheberrechts sind nicht haftbar für irgendwelche Ansprüche, Schäden oder sonstige Haftung, die aus der Software oder deren Verwendung entstehen. Du verwendest es auf eigenes Risiko.   
 
-## 13. Hinweis zum KI-Einsatz
+## 14. Hinweis zum KI-Einsatz
 
 Diese Anwendung und ihre Dokumentation wurden mithilfe von KI-Programmierassistenten entwickelt. Der
 Autor hat die Anforderungen festgelegt, die Entwurfsentscheidungen
