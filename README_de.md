@@ -43,17 +43,19 @@ diesem Handbuch im englischen Original.
   - [3. Übersicht](#3-übersicht)
   - [4. Repeater-Details](#4-repeater-details)
     - [Zeitverlauf](#zeitverlauf)
+    - [Paketfluss](#paketfluss)
   - [5. Schleifen](#5-schleifen)
   - [6. Karte](#6-karte)
     - [Routen](#routen)
-  - [7. Einstellungen](#7-einstellungen)
-  - [8. Was der Analyzer sendet](#8-was-der-analyzer-sendet)
-  - [9. Gespeicherte Daten und Zurücksetzen](#9-gespeicherte-daten-und-zurücksetzen)
-  - [10. Linux-Hinweise](#10-linux-hinweise)
-  - [11. Fehlerbehebung](#11-fehlerbehebung)
-  - [12. Lizenz](#12-lizenz)
-  - [13. Keine Gewährleistung](#13-keine-gewährleistung)
-  - [14. Hinweis zum KI-Einsatz](#14-hinweis-zum-ki-einsatz)
+  - [7. Live-Ablaufverfolgung](#7-live-ablaufverfolgung)
+  - [8. Einstellungen](#8-einstellungen)
+  - [9. Was der Analyzer sendet](#9-was-der-analyzer-sendet)
+  - [10. Gespeicherte Daten und Zurücksetzen](#10-gespeicherte-daten-und-zurücksetzen)
+  - [11. Linux-Hinweise](#11-linux-hinweise)
+  - [12. Fehlerbehebung](#12-fehlerbehebung)
+  - [13. Lizenz](#13-lizenz)
+  - [14. Keine Gewährleistung](#14-keine-gewährleistung)
+  - [15. Hinweis zum KI-Einsatz](#15-hinweis-zum-ki-einsatz)
 
 ## 1. Erste Schritte
 
@@ -85,7 +87,7 @@ Java-Laufzeitumgebung.
 - **Aktualisieren:** Löschen Sie den alten Programmordner und entpacken Sie das neuere Release (oder
   entpacken Sie es in einen neuen Ordner). Ihre Daten und Einstellungen bleiben erhalten, da sie
   getrennt gespeichert werden (siehe
-  [Gespeicherte Daten und Zurücksetzen](#9-gespeicherte-daten-und-zurücksetzen)).
+  [Gespeicherte Daten und Zurücksetzen](#10-gespeicherte-daten-und-zurücksetzen)).
 - **Deinstallieren:** Löschen Sie den Programmordner. Um auch Ihre Daten zu entfernen, löschen Sie
   zusätzlich den Datenordner (Windows: `%APPDATA%\MeshCoreAnalyzer\`, Linux:
   `~/.local/share/meshcore-analyzer/`).
@@ -93,7 +95,7 @@ Java-Laufzeitumgebung.
 ### Linux-Hinweise
 
 Unter Linux sind eventuell einige einmalige Einrichtungsschritte nötig (Berechtigung für die serielle
-Schnittstelle, Bluetooth-Dienst, Schriften). Siehe [Linux-Hinweise](#10-linux-hinweise) weiter unten.
+Schnittstelle, Bluetooth-Dienst, Schriften). Siehe [Linux-Hinweise](#11-linux-hinweise) weiter unten.
 
 ### Programm starten
 
@@ -132,8 +134,9 @@ Die **Statusleiste** oben ist immer sichtbar:
 | Verbindungsstatus | `Connected · <Port oder Gerät>`, `Connecting…`, `Reconnecting: …`, `Disconnected`, `Pairing needed – click to pair` oder `Error: …` |
 | Zähler | Empfangene Pakete insgesamt, seit Beginn der aktuellen Sitzung und nicht dekodierbare Pakete |
 | **Change connection…** / **Connect…** | Wechsel zwischen USB und Bluetooth oder zu einem anderen Gerät, ohne Neustart |
-| **Settings** | Öffnet die [Einstellungen](#7-einstellungen) |
-| **Reset data** | Löscht empfangene Pakete und Statistiken, siehe [Gespeicherte Daten und Zurücksetzen](#9-gespeicherte-daten-und-zurücksetzen) |
+| **Settings** | Öffnet die [Einstellungen](#8-einstellungen) |
+| **Reset data** | Löscht empfangene Pakete und Statistiken, siehe [Gespeicherte Daten und Zurücksetzen](#10-gespeicherte-daten-und-zurücksetzen) |
+| **Help** | Zeigt die MeshCore-Nachrichtentypen, welche Knotenart (Companion, Repeater, Room-Server) sie jeweils sendet und was ein Paket über seinen Absender verrät |
 
 Unter der Statusleiste erscheint jeweils eine der folgenden Ansichten. Jede Ansicht hat eine
 Schaltfläche **← Back**, die zur vorherigen zurückführt.
@@ -178,7 +181,7 @@ Funkgerät meldet keinen RSSI unter −127 dBm; liegt ein Messwert auf dieser Un
 dem RSSI ein `≤`, z. B. `-11.4 dB / ≤ -127 dBm`: der wahre Durchschnitt ist kleiner oder gleich.
 Eine Scan-Antwort hat immer Vorrang und wird normal dargestellt.
 
-**Map** öffnet die [Karte](#6-karte).
+**Map** öffnet die [Karte](#6-karte). **Trace** öffnet die [Live-Ablaufverfolgung](#7-live-ablaufverfolgung).
 
 ## 4. Repeater-Details
 
@@ -203,11 +206,13 @@ erneuter Klick auf die Zeile hebt den Filter auf.
 
 ### Zeitverlauf
 
-![Zeitverlauf eines Repeaters: Pakete pro Stunde mit wachsender Abendspitze](images/timeline.png)
+![Zeitverlauf eines Repeaters: Pakete pro Stunde, nach Nachrichtentyp gestapelt, mit Farblegende](images/timeline.png)
 
 **Show timeline** (neben *Show loops*) öffnet ein Balkendiagramm der Pakete, die dieser Repeater im
 Zeitverlauf verarbeitet hat. Jeder Balken ist ein Intervall – **1 hour**, **4 hours**, **12 hours**
-oder **1 day** (Ortszeit, Standard 1 Stunde) – und seine Höhe ist die Anzahl der Pakete. Das Diagramm
+oder **1 day** (Ortszeit, Standard 1 Stunde) – und seine Höhe ist die Anzahl der Pakete. Jeder Balken
+ist aus farbigen Segmenten gestapelt, eines je Nachrichtentyp, der häufigste Typ unten; eine kompakte
+Legende aus Chips unter dem Diagramm benennt die Farben. Das Diagramm
 umfasst den gesamten gespeicherten Mitschnitt, Intervalle ohne Pakete erscheinen als leere Balken,
 lange Mitschnitte lassen sich seitlich scrollen.
 
@@ -215,10 +220,29 @@ Die Auswahlfelder **Scope**, **Message type** und **Channel** listen die Einträ
 Detailseite. Jedes nimmt einen Wert oder *All*; mehrere Filter wirken zusammen, ein Paket wird also
 nur gezählt, wenn es alle erfüllt (Pakete ohne Channel entfallen, sobald ein Channel gewählt ist,
 direkt gerouteten Pakete passen auf keinen Scope). Mit der Maus auf einem Balken erscheinen
-Zeitspanne und genaue Anzahl. Beim Intervall 1 hour ist nur jede vierte Stunde an der Zeitachse
+Zeitspanne, genaue Anzahl und die Anzahl je Nachrichtentyp. Beim Intervall 1 hour ist nur jede vierte Stunde an der Zeitachse
 beschriftet (jeder Balken hat weiterhin einen Teilstrich). Während der Aufzeichnung aktualisiert
 sich das Diagramm; Intervall und
 Filter bleiben bis zum Verlassen der Seite erhalten.
+
+### Paketfluss
+
+![Paketfluss eines Repeaters: Flusslinien mit Pfeilen zum Repeater und Heatmap auf der Karte](images/flow.jpg)
+
+**Packet flow** (neben *Show timeline*) öffnet eine Karte, woher die Pakete dieses Repeaters kamen.
+Der Repeater ist der schwarze Punkt; jeder Repeater, der passende Pakete in seine Richtung
+weitergeleitet hat, steht an seiner bekannten Position, verbunden durch Pfeile, die auf den Repeater
+zeigen und die Paketanzahl tragen (Maus auf einen Pfeil oder Repeater zeigt sie an). Eine
+durchscheinende Heatmap wird dort kräftiger, wo mehr Pakete flossen; ihre Skala ist relativ zum
+stärksten gerade gezeigten Fluss und ändert sich daher mit den Filtern.
+
+Die Filter **Scope**, **Message type** und **Channel** wirken wie im Zeitverlauf. Die Knöpfe
+**Window** begrenzen den Fluss auf die letzten 24 Stunden, 6 Stunden oder die letzte Stunde vor dem
+neuesten Paket des Repeaters (Standard *All*). Jedes Paket wird entlang seines Weges zurückverfolgt,
+solange jeder Hop eindeutig erkannt ist und eine bekannte Position hat; die Seite nennt, wie viele
+Pakete nur teilweise verfolgt werden konnten. Navigation und Offline-Verhalten entsprechen der
+[Karte](#6-karte); der Knopf **◎** unter den Zoom-Knöpfen setzt Zoom und Position auf den Repeater
+und seinen Fluss zurück.
 
 ## 5. Schleifen
 
@@ -236,7 +260,7 @@ Die Spalte **Kind** gibt an, wie sicher die Schleife ist:
 
 Weg-Einträge, die zu mehreren Repeatern passen, sind mit `?` markiert. Als Schleife zählen nur
 Pakete, die mindestens die „Minimum path hash size“ verwenden (siehe
-[Einstellungen](#7-einstellungen)).
+[Einstellungen](#8-einstellungen)).
 
 ## 6. Karte
 
@@ -290,9 +314,65 @@ Speicher. Fahren Sie über einen Repeater, dessen Position nur gemerkt ist, sehe
 position (remembered), last confirmed <Datum>*. Ein Repeater, den der Companion nicht mehr listet,
 verliert seine gemerkte Position. Die eigene Position Ihres Companions wird nur gespeichert, wenn Sie
 in den Einstellungen *Remember the companion's own position* einschalten (siehe
-[Einstellungen](#7-einstellungen)).
+[Einstellungen](#8-einstellungen)).
 
-## 7. Einstellungen
+## 7. Live-Ablaufverfolgung
+
+**Trace** in der Übersicht zeigt, wer gerade sendet und auf welchen Wegen dessen Pakete Ihren
+Companion erreichen – etwa um herauszufinden, woher anonyme Anfragen kommen. Alles auf dieser Seite
+wird nur im Arbeitsspeicher gehalten und nie auf der Festplatte gespeichert.
+
+> **Bitte verantwortungsvoll nutzen.** Die Live-Ablaufverfolgung zeigt, wer sendet und wie viel
+> Verkehr er verursacht – Informationen über echte Menschen in Ihrer Community. Nutzen Sie sie, um
+> das Mesh zu analysieren und zu helfen, nicht um jemanden bloßzustellen oder zu beschuldigen.
+> Verursacht ein Knoten Probleme, sprechen Sie mit seinem Betreiber: Eine freundliche Nachricht
+> bewirkt meist mehr als öffentliche Kritik, und ein Mesh funktioniert nur so gut wie seine
+> Community.
+
+Beim ersten Klick auf **Trace** werden Sie gebeten, dem zuzustimmen: Das Häkchen bei *I agree…*
+gibt **Continue** frei, **Cancel** schließt das Fenster, ohne die Seite zu öffnen. Ihre Zustimmung
+wird mit Ihren Einstellungen gespeichert, Sie werden also nur einmal gefragt.
+
+Die Verfolgung beginnt beim Öffnen der Seite mit einer leeren Liste; es zählen nur Pakete, die ab dann
+empfangen werden, nicht die gespeicherten. **← Back** verwirft die Verfolgung. Mit dem Häkchen **Keep
+running in background** läuft sie weiter, während Sie andere Ansichten nutzen; **Trace** zeigt dann
+wieder dieselbe Verfolgung. Beim Beenden der Anwendung wird sie immer verworfen.
+
+**Absender.** Die Seite listet die 10 Absender mit den meisten Paketen; weitere werden als
+`+n more senders` zusammengefasst. Zu jedem Absender zeigt sie:
+
+| Teil | Inhalt |
+|------|--------|
+| ID und Art | `full key` (erste 8 Zeichen des öffentlichen Schlüssels), `short ID` (1-Byte-Absender-Hash oder 8-Byte-Schlüsselpräfix einer Erkennungsantwort), `name only (no key)` (Name aus einer lesbaren Gruppennachricht) oder `unidentified` |
+| Name | Der bekannte Name eines vollen Schlüssels; bei einer kurzen ID die möglichen Knoten mit ihrer Art, z. B. `maybe: Alice (companion), Hill (repeater)` |
+| Pakete, zuletzt gehört | Anzahl passender Pakete und Zeit des neuesten |
+| Typ-Chips | Pakete je Nachrichtentyp, eingefärbt wie in der Zeitleiste |
+| Wege | Die 5 häufigsten Wege mit ihrer Paketanzahl, Hops benannt, wo eindeutig; `direct (no hops)` für direkt gehörte Pakete; `+n more paths`, wenn es mehr gibt |
+| meshcore-analyzer.eu ↗ | Nur bei vollem Schlüssel: öffnet die Seite des Knotens auf meshcore-analyzer.eu |
+
+Welche Nachrichtentypen ihren Absender erkennen lassen und welche Knotenart welchen Typ sendet,
+erklärt **Help** in der Statusleiste. Die Vorschläge für kurze IDs folgen diesen Regeln: Anfragen
+(Requests) kommen nur von Companions, daher werden dafür nur Companions vorgeschlagen. Die
+vorgeschlagenen Namen stammen aus Repeater-Adverts, den Kontakten Ihres Companions (alle
+Knotenarten) und während der Verfolgung gehörten Adverts. Absendernamen von Gruppennachrichten sind
+für Katalogkanäle, Ihre Hashtag-Kanäle und die Kanäle Ihres Companions lesbar; sie sind nicht
+geprüft, denn jeder im Kanal kann einen beliebigen Namen eintragen.
+
+**Filter.** **Repeater** (ein Repeater in Reichweite irgendwo im Weg), **Scope**, **Type** und
+**Channel** grenzen die Liste ein. Sie wirken zusammen, verwenden dieselben Bezeichnungen wie die
+Repeater-Details und verwerfen nie verfolgte Pakete – wird ein Filter entfernt, erscheint wieder die
+vollständige Liste. **Keep last** legt fest, wie viele der neuesten Pakete behalten werden: 1.000,
+5.000 (Standard), 10.000 oder 25.000. Ist die Grenze erreicht, fallen die ältesten Pakete weg, und
+die Seite weist darauf hin.
+
+**Kopieren.** Rechtsklick auf einen Absender und **Copy entry**, oder Absender auswählen und Strg+C,
+kopiert ihn als Text (mit vollem Schlüssel und Lookup-Adresse). Ein erneuter Klick auf den
+ausgewählten Absender, Esc oder ein Klick unter die Liste hebt die Auswahl auf.
+
+Die Statuszeile zeigt, wie lange die Verfolgung läuft, wie viele Pakete gehalten werden und wie viele
+zu den Filtern passen, und meldet, wenn kein Funkgerät verbunden ist.
+
+## 8. Einstellungen
 
 | Abschnitt | Einstellung | Standard | Wirkung |
 |-----------|-------------|----------|---------|
@@ -300,7 +380,7 @@ in den Einstellungen *Remember the companion's own position* einschalten (siehe
 | Capture | Maximum stored packets | 10.000 | Bei Erreichen werden die ältesten Pakete gelöscht; die Statistiken umfassen dann nur die behaltenen |
 | Region Names | Liste von Regionsnamen | leer | Namen, mit denen der Analyzer Pakete mit Scope beschriften kann, zusätzlich zu den Angaben der Repeater |
 | Channel Names | Liste von Hashtag-Kanälen | leer | Eigene Kanäle (z. B. `#mein-kanal`), damit deren Pakete benannt werden |
-| Region Lookup | Ask nearby repeaters for their regions | an | Sendet kleine, begrenzte Anfragen (siehe [unten](#8-was-der-analyzer-sendet)) |
+| Region Lookup | Ask nearby repeaters for their regions | an | Sendet kleine, begrenzte Anfragen (siehe [unten](#9-was-der-analyzer-sendet)) |
 | Map | Remember the companion's own position | aus | Speichert die Position, die Ihr Companion von sich meldet, damit die Karte Companion und seine Routen auch ohne Verbindung zeigt; Ausschalten löscht sie |
 | Loop Detection | Longest radio hop (km) | 25 | Weiter voneinander entfernte Repeater gelten nicht als derselbe Weg-Eintrag; 0 schaltet das aus |
 | Loop Detection | Minimum path hash size (bytes) | 2 | Nur Pakete mit mindestens dieser Weg-ID-Größe können Schleifen zeigen |
@@ -312,7 +392,7 @@ Community-Katalogen. Nur im Katalog gefundene Regionen erscheinen als `name (cat
 behalten die Beschriftung, mit der sie empfangen wurden; Änderungen an den Listen wirken nur auf neue
 Pakete.
 
-## 8. Was der Analyzer sendet
+## 9. Was der Analyzer sendet
 
 Der Analyzer hört überwiegend nur zu. Er sendet lediglich:
 
@@ -320,28 +400,31 @@ Der Analyzer hört überwiegend nur zu. Er sendet lediglich:
 - **Regionsanfragen** an Repeater in Reichweite (höchstens eine alle 30 Sekunden, je Repeater einmal
   pro Tag) – abschaltbar mit „Ask nearby repeaters for their regions“.
 
-Nachrichteninhalte werden nie entschlüsselt oder gespeichert.
+Nachrichteninhalte werden nie gespeichert. Nur die
+[Live-Ablaufverfolgung](#7-live-ablaufverfolgung) entschlüsselt Gruppennachrichten bekannter Kanäle
+im Arbeitsspeicher, um den Absendernamen zu lesen; der Text selbst wird sofort verworfen.
 
 **Internet:** Der Analyzer lädt nie empfangene Pakete oder Repeater-Daten hoch. Er lädt nur
 Kartenkacheln von OpenStreetMap für den Kartenhintergrund herunter und, wenn Sie auf **Update
 catalogs now** klicken, die Community-Kataloge. **Lookup node in EU Meshcore Analyzer** öffnet eine
 Webseite nur, wenn Sie darauf klicken.
 
-## 9. Gespeicherte Daten und Zurücksetzen
+## 10. Gespeicherte Daten und Zurücksetzen
 
 Alle Daten liegen im Datenordner (Windows: `%APPDATA%\MeshCoreAnalyzer\`, Linux:
 `~/.local/share/meshcore-analyzer/`; Daten früherer Linux-Versionen aus `~/.meshcore-analyzer`
 werden einmalig automatisch dorthin verschoben): empfangene Pakete (ohne Nachrichteninhalte), die
 bekannten Repeater, die zuletzt bekannten Repeater-Positionen (`positions.bin`), Ihre Einstellungen,
 heruntergeladene Kataloge und zwischengespeicherte Kartenkacheln. Die Statistiken werden bei jedem
-Start aus den gespeicherten Paketen neu aufgebaut und bleiben so über Neustarts erhalten.
+Start aus den gespeicherten Paketen neu aufgebaut und bleiben so über Neustarts erhalten. Die
+[Live-Ablaufverfolgung](#7-live-ablaufverfolgung) speichert nichts.
 
 **Reset data** in der Statusleiste löscht die empfangenen Pakete und Statistiken; Repeater, gemerkte
 Positionen und Einstellungen bleiben erhalten. Mit dem Häkchen *Also reset repeater data* werden
 zusätzlich gelernte Regionen, Entfernungen, Namen und die gemerkten Positionen (auch die des
 Companions) vergessen.
 
-## 10. Linux-Hinweise
+## 11. Linux-Hinweise
 
 - **USB:** Ihr Benutzer muss der Gruppe `dialout` angehören (`uucp` unter Arch):
   `sudo usermod -aG dialout $USER`, danach ab- und wieder anmelden.
@@ -376,7 +459,7 @@ Fedora):
 | Bluetooth (BlueZ) | `bluez libdbus-1-3` | `bluez dbus-libs` |
 | Emoji in Namen von Funkgeräten und Repeatern | `fonts-symbola` | `gdouros-symbola-fonts` |
 
-## 11. Fehlerbehebung
+## 12. Fehlerbehebung
 
 | Problem | Lösung |
 |---------|--------|
@@ -388,7 +471,7 @@ Fedora):
 | Kartenhintergrund ist grau | Keine Internetverbindung; Repeater und Routen funktionieren trotzdem. |
 | Wenige oder keine Routen auf der Karte | **Include ambiguous routes** anhaken oder herauszoomen, damit beide Repeater sichtbar sind. |
 
-## 12. Lizenz
+## 13. Lizenz
 
 Der MeshCore Repeater Packet Analyzer darf **ausschließlich für private, nicht-kommerzielle Zwecke**
 verwendet werden.
@@ -401,11 +484,11 @@ SimpleBLE-Lizenz.
 Die Lizenzen aller enthaltenen Fremdkomponenten liegen im Ordner `legal` der Distribution (unter Linux `lib/legal`);
 `legal\THIRD-PARTY-NOTICES.txt` gibt einen Überblick. Kartendaten © OpenStreetMap-Mitwirkende.
 
-## 13. Keine Gewährleistung
+## 14. Keine Gewährleistung
 
 Dieses Projekt wird **ohne jegliche Gewährleistung** bereitgestellt, sei es ausdrücklich oder stillschweigend, einschließlich, aber nicht beschränkt auf die Gewährleistung der Handelsüblichkeit, der Eignung für einen bestimmten Zweck und der Nichtverletzung von Rechten Dritter. Die Autoren und Inhaber des Urheberrechts sind nicht haftbar für irgendwelche Ansprüche, Schäden oder sonstige Haftung, die aus der Software oder deren Verwendung entstehen. Du verwendest es auf eigenes Risiko.   
 
-## 14. Hinweis zum KI-Einsatz
+## 15. Hinweis zum KI-Einsatz
 
 Diese Anwendung und ihre Dokumentation wurden mithilfe von KI-Programmierassistenten entwickelt. Der
 Autor hat die Anforderungen festgelegt, die Entwurfsentscheidungen
