@@ -180,7 +180,8 @@ The detail page of a repeater shows:
   maximum hops. **Lookup node in EU Meshcore Analyzer** opens the repeater's page on
   meshcore-analyzer.eu in your browser.
 - **Regions reported:** the regions this repeater says it knows, with the time of the answer.
-  **Refresh regions** asks again (only for repeaters in direct range or with a known route).
+  **Refresh regions** asks again; it is shown only for repeaters in direct range or at most two
+  hops away with a known route.
 - **Flood hop limits (estimated from traffic):** the longest flood paths seen through this repeater.
   The repeater's configured limit is at least this value.
 - **Three lists:** *Flood scopes* (regions, `Unknown scope`, `No scope`), *Message types* and
@@ -352,7 +353,7 @@ filters, and says when no radio is connected.
 | Capture | Maximum stored packets | 10,000 | When reached, the oldest packets are deleted; statistics then cover the kept packets only |
 | Region Names | List of region names | empty | Names the analyzer can use to label scoped packets, in addition to those reported by repeaters |
 | Channel Names | List of hashtag channels | empty | Your own channels (e.g. `#my-channel`) so their packets are named |
-| Region Lookup | Ask nearby repeaters for their regions | on | Sends small, rate-limited requests (see [below](#9-what-the-analyzer-transmits)) |
+| Region Lookup | Ask nearby repeaters for their regions | on | Sends small, rate-limited requests; automatically only to repeaters 0 hops away (see [below](#9-what-the-analyzer-transmits)) |
 | Map | Remember the companion's own position | off | Stores the position your companion reports for itself so the map can show the companion and its routes without a connection; switching it off deletes it |
 | Loop Detection | Longest radio hop (km) | 25 | Repeaters further apart are not taken for the same path entry; 0 switches this off |
 | Loop Detection | Minimum path hash size (bytes) | 2 | Only packets with at least this path ID size can show loops |
@@ -368,8 +369,10 @@ changing the lists only affects new packets.
 The analyzer mostly listens. It transmits only:
 
 - **one short discovery request** after each connection and whenever you click **Scan nearby**;
-- **region requests** to repeaters in range (at most one every 30 seconds, once per repeater per day)
-  – switch this off with "Ask nearby repeaters for their regions".
+- **region requests**, automatically only to repeaters **0 hops away** (direct range: stored route
+  without any repeater in between), sent direct and never flooded; at most one every 30 seconds,
+  once per repeater per day. Repeaters up to two hops away are only asked when
+  you click **Refresh regions**. Switch this off with "Ask nearby repeaters for their regions".
 
 Message contents are never stored. Only [live tracing](#7-live-tracing) decrypts group messages of
 known channels, in memory, to read the sender's name; the text itself is discarded at once.

@@ -193,8 +193,8 @@ Die Detailseite eines Repeaters zeigt:
   Entfernung und maximale Hops. **Lookup node in EU Meshcore Analyzer** öffnet die Seite des
   Repeaters auf meshcore-analyzer.eu im Browser.
 - **Regions reported:** die Regionen, die der Repeater nach eigener Auskunft kennt, mit dem Zeitpunkt
-  der Antwort. **Refresh regions** fragt erneut (nur bei Repeatern in direkter Reichweite oder mit
-  bekannter Route).
+  der Antwort. **Refresh regions** fragt erneut; die Schaltfläche erscheint nur bei Repeatern in
+  direkter Reichweite oder höchstens zwei Hops entfernt mit bekannter Route.
 - **Flood hop limits (estimated from traffic):** die längsten Flood-Wege, die über diesen Repeater
   gesehen wurden. Das eingestellte Limit des Repeaters ist mindestens so groß.
 - **Drei Listen:** *Flood scopes* (Regionen, `Unknown scope`, `No scope`), *Message types* und
@@ -380,7 +380,7 @@ zu den Filtern passen, und meldet, wenn kein Funkgerät verbunden ist.
 | Capture | Maximum stored packets | 10.000 | Bei Erreichen werden die ältesten Pakete gelöscht; die Statistiken umfassen dann nur die behaltenen |
 | Region Names | Liste von Regionsnamen | leer | Namen, mit denen der Analyzer Pakete mit Scope beschriften kann, zusätzlich zu den Angaben der Repeater |
 | Channel Names | Liste von Hashtag-Kanälen | leer | Eigene Kanäle (z. B. `#mein-kanal`), damit deren Pakete benannt werden |
-| Region Lookup | Ask nearby repeaters for their regions | an | Sendet kleine, begrenzte Anfragen (siehe [unten](#9-was-der-analyzer-sendet)) |
+| Region Lookup | Ask nearby repeaters for their regions | an | Sendet kleine, begrenzte Anfragen; automatisch nur an Repeater 0 Hops entfernt (siehe [unten](#9-was-der-analyzer-sendet)) |
 | Map | Remember the companion's own position | aus | Speichert die Position, die Ihr Companion von sich meldet, damit die Karte Companion und seine Routen auch ohne Verbindung zeigt; Ausschalten löscht sie |
 | Loop Detection | Longest radio hop (km) | 25 | Weiter voneinander entfernte Repeater gelten nicht als derselbe Weg-Eintrag; 0 schaltet das aus |
 | Loop Detection | Minimum path hash size (bytes) | 2 | Nur Pakete mit mindestens dieser Weg-ID-Größe können Schleifen zeigen |
@@ -397,8 +397,10 @@ Pakete.
 Der Analyzer hört überwiegend nur zu. Er sendet lediglich:
 
 - **eine kurze Erkennungsanfrage** nach jedem Verbinden und bei jedem Klick auf **Scan nearby**;
-- **Regionsanfragen** an Repeater in Reichweite (höchstens eine alle 30 Sekunden, je Repeater einmal
-  pro Tag) – abschaltbar mit „Ask nearby repeaters for their regions“.
+- **Regionsanfragen**, automatisch nur an Repeater **0 Hops entfernt** (direkte Reichweite:
+  gespeicherte Route ohne Repeater dazwischen), direkt gesendet und nie geflutet; höchstens
+  eine alle 30 Sekunden, je Repeater einmal pro Tag. Repeater bis zu zwei Hops entfernt werden nur
+  per **Refresh regions** gefragt. Abschaltbar mit „Ask nearby repeaters for their regions“.
 
 Nachrichteninhalte werden nie gespeichert. Nur die
 [Live-Ablaufverfolgung](#7-live-ablaufverfolgung) entschlüsselt Gruppennachrichten bekannter Kanäle
